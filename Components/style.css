@@ -1,0 +1,296 @@
+:root {
+    scroll-behavior: smooth;
+}
+
+/****************** ANIMATION KEYFRAMES ******************/
+
+@keyframes lighten-navbar {
+    from {
+        background-color: #12191f;
+        box-shadow: 0 1px 1px #ffffff00;
+    }
+    to {
+        background-color: #202b35;
+        box-shadow: 0 1px 1px #ffffff40;
+    }
+}
+
+@keyframes shrink-brand {
+    from {
+        scale: 1;
+    }
+    to {
+        scale: 0.75;
+    }
+}
+
+/****************** ELEMENTS ******************/
+
+/* This block targets ALL elements inside a website */
+* {
+    box-sizing: border-box;
+    /* Lets us give accurate sizing */
+
+    margin: 0;
+    padding: 0;
+    /* Remove all the invisible noise */
+}
+
+body {
+    background-color: #12191f;
+    color: #e8edf2;
+
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: #8ed8f8;
+    text-underline-offset: 0.2rem;
+}
+a:hover {
+    color: #bdeaff;
+}
+
+/* A comma applies the same
+    style for different elements */
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 1rem;
+}
+
+ul, ol {
+    padding-left: 1rem;
+}
+
+.container {
+    max-width: 68rem;
+    /* 68rem = 1088px */
+
+    margin-inline: auto;
+    /* horizontal margins */
+}
+
+.category {
+    background-color: #202b35;
+    padding: 1rem;
+}
+
+.rounded {
+    border-radius: 0.25rem;
+    overflow: hidden;
+    /* removes the parts that SHOULD NOT fit */
+}
+
+.fill-page {
+    min-height: 65vh;
+    /* vh - a percentage of the Viewport Height */
+
+    padding-block: 3rem;
+    border-bottom: 1px solid #718493;
+}
+
+/****************** CARDS ******************/
+.card {
+    background-color: #202b35;
+    border: 1px solid #718493;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.card-image {
+    display: block;
+    width: 100%;
+
+    /* ensures that the image is scaled properly */
+    aspect-ratio: 4 / 2;
+
+    /* crops the parts of the image that don't fit */
+    object-fit: cover;
+    object-position: center;
+}
+
+/* if the card is featured, change the image size */
+.card.featured .card-image {
+    aspect-ratio: 4 / 1;
+}
+
+.horizontal-card {
+    display: flex;
+    align-items: center;
+}
+
+.horizontal-card .card-image {
+    width: 33%;
+    aspect-ratio: 4 / 3;
+}
+
+/****************** LAYOUT ******************/
+
+.flex-collection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* > means direct child */
+.flex-collection > .card {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 15rem;
+    /* never go past 15rem */
+}
+
+.grid-gallery {
+    display: grid;
+    gap: 1rem;
+
+    /* define a template */
+    grid-template-columns: repeat(3, 1fr);
+    /* 1fr -> 1 fraction */
+}
+
+/* Both classes need to present on the same element */
+.grid-gallery.responsive {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    
+    /* min() finds the minimum between two numbers */
+    /* 100% can be less than 15rem (240px)
+        so it can take priority */
+    /* minmax() keeps a number between two values
+        in this case, between the space size and 1fr */
+}
+
+.grid-gallery .featured {
+    grid-column: span 2;
+    /* takes up 2 columns */
+}
+
+/****************** TRANSITIONS ******************/
+
+.lift {
+    box-shadow: 0 2px 5px #ffffff20; 
+    /* values: x, y, blur radius, color with alpha */
+
+    transition: translate 180ms ease, box-shadow 180ms ease;
+    /* property, duration, transition style */
+}
+
+.lift:hover {
+    translate: 0 -0.25rem;
+    /* move up by 4px */
+
+    box-shadow: 0 5px 12px #ffffff40;
+}
+
+/****************** NAVIGATION ******************/
+
+.navbar {
+    background-color: #202b35;
+    box-shadow: 0 1px 1px #ffffff40;
+}
+
+.navbar.sticky {
+    position: sticky;
+    top: 0;
+}
+
+.navbar.animated {
+    animation: lighten-navbar 1ms linear both;
+    /* name duration style direction */
+
+    animation-timeline: scroll();
+    animation-range: 0 500px;
+}
+
+.nav-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0.5rem;
+    min-height: 4rem;
+}
+
+.navbar .brand {
+    color: inherit;
+    font-size: 1.75rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar.animated .brand {
+    transform-origin: left center;
+    animation: shrink-brand 1ms linear both;
+    animation-timeline: scroll();
+    animation-range: 0 500px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/****************** CAROUSEL ******************/
+
+.carousel {
+    display: flex;
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.slide {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 100%;
+
+    padding: 1.5rem;
+    color: #12191f;
+    background-color: #e8edf2;
+
+    height: 20rem;
+
+    scroll-snap-align: start;
+}
+
+#acoustic {
+    background-color: #ffad7c;
+}
+
+#electronic {
+    background-color: #5d64d4;
+}
+
+#jazz {
+    background-color: #a8436a;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+
+    /* changes style based on the URL */
+    scroll-target-group: auto;
+}
+
+.dots a {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 100%;
+    background-color: #8ed8f8;
+}
+
+.dots a:hover {
+    background-color: #bdeaff;
+}
+
+/* when the URL matches the dot */
+.dots a:target-current {
+    background-color: transparent;
+    border: 2px solid #bdeaff;
+}
