@@ -294,3 +294,71 @@ ul, ol {
     background-color: transparent;
     border: 2px solid #bdeaff;
 }
+
+
+.form {
+    padding: 1rem;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+input, select,
+textarea, button {
+    font: inherit;
+    padding: 0.5rem;
+    border: 1px solid cornflowerblue;
+border-radius: 4px;
+}
+
+input, select, textarea {
+    width: 100%;
+
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+button {
+    background-color: #202b35;
+    color: #718493;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #12191f;
+}
+
+button [type=submit] {
+    background-color: #bdeaff;
+    color: #e8edf2;
+}
+
+.buttons {
+    display: flex;
+    justify-content: end;
+    gap: 1rem;
+}
+
+.error {
+    background-color: #202b35;
+    color: red;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+:user-invalid {
+    border-color: red;
+    background-color: pink;
+
+}
+
+:user-invalid + .error {
+display: block;
+}
